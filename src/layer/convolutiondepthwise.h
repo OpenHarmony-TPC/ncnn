@@ -23,6 +23,7 @@ class ConvolutionDepthWise : public Layer
 {
 public:
     ConvolutionDepthWise();
+    ~ConvolutionDepthWise();
 
     virtual int load_param(const ParamDict& pd);
 
@@ -45,10 +46,16 @@ public:
 
     int weight_data_size;
     int group;
+    float weight_data_int8_scale;
 
     // model
     Mat weight_data;
     Mat bias_data;
+
+    bool use_int8_inference;
+
+    ncnn::Layer* quantize;
+    ncnn::Layer* dequantize;
 };
 
 } // namespace ncnn
