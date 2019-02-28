@@ -47,9 +47,9 @@ void main()
 
     ivec4 z4 = ivec4(gz * 4) + ivec4(0, 1, 2, 3);
 
-    ivec4 v_offset = z4 * p.cstep + ivec4(gy * p.w + gx);
+    ivec4 v_offset = z4 * p.outcstep + ivec4(gy * p.outw + gx);
 
-    vec4 v = bottom_blob_data[gz * p.outcstep + gy * p.outw + gx];
+    vec4 v = bottom_blob_data[gz * p.cstep + gy * p.w + gx];
 
     top_blob_data[v_offset.r] = v.r;
     top_blob_data[v_offset.g] = v.g;
