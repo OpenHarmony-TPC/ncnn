@@ -70,7 +70,12 @@ void main()
         }
         else
         {
+#if NCNN_fp16_packed
+            uint v = packHalf2x16(vec2(value));
+            top_blob_data[gz * p.outcstep + gy * p.outw + gx] = uvec2(v, v);
+#else
             top_blob_data[gz * p.outcstep + gy * p.outw + gx] = sfpvec4(value);
+#endif
         }
     }
     else if (type == 1)
