@@ -12,16 +12,6 @@
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the
 // specific language governing permissions and limitations under the License.
 
-static inline __m256 _mm256_fmadd_1_ps(__m256 a, __m256 b, float c)
-{
-    return _mm256_fmadd_ps(b, _mm256_set1_ps(c), a);
-}
-
-static inline __m256 _mm256_fmrsub_1_ps(__m256 a, __m256 b, float c)
-{
-    return _mm256_sub_ps(a, _mm256_mul_ps(b, _mm256_set1_ps(c)));
-}
-
 static void conv3x3s1_winograd64_transform_kernel_pack8_avx(const Mat& kernel, Mat& kernel_tm_pack8, int inch, int outch)
 {
     // winograd63 transform kernel
@@ -75,8 +65,10 @@ static void conv3x3s1_winograd64_transform_kernel_pack8_avx(const Mat& kernel, M
     }
     // interleave
     // src = 64-inch-outch
-    // dst = 4b-4a-inch/4a-64-outch/4b;
-    kernel_tm_pack8.create(2 * inch / 8, 64, (outch / 4) / 2 + (outch / 4) % 2, (size_t)4u * 64, 64);
+    // dst = 8b-8a-inch/8a-64-outch/8b;
+    kernel_tm_pack8.create(inch / 8, 64, outch / 8, (size_t)4u * 64, 64);
+
+    // kernel_tm_pack8.create(inch / 8, 64, (outch / 4) / 2 + (outch / 4) % 2, (size_t)4u * 64, 64);
     int q = 0;
     for (; q + 7 < outch; q += 8)
     {
