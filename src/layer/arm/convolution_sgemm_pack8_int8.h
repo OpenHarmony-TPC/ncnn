@@ -977,7 +977,7 @@ static void im2col_sgemm_pack8_int8_neon(const Mat& bottom_im2col, Mat& top_blob
                 "vpadd.s32  d2, d20, d21        \n"
                 "vpadd.s32  d3, d22, d23        \n"
 
-                "vst1.f32   {d0-d3}, [%0 :128]! \n"
+                "vst1.s32   {d0-d3}, [%0 :128]! \n"
 
                 : "=r"(outptr0),
                 "=r"(nn),
@@ -1116,12 +1116,10 @@ static void convolution_im2col_sgemm_transform_kernel_pack8_int8_neon(const Mat&
 
     for (int q = 0; q + 3 < outch; q += 4)
     {
-        Mat g0 = kernel_tm.channel(q / 4);
+        signed char* g00 = kernel_tm.channel(q / 4);
 
         for (int p = 0; p + 7 < inch; p += 8)
         {
-            signed char* g00 = g0.row<signed char>(p / 8);
-
             for (int k = 0; k < maxk; k++)
             {
 #if __ARM_FEATURE_DOTPROD
