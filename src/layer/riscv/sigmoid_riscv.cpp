@@ -21,6 +21,7 @@
 #include <riscv_vector.h>
 #endif
 #include "rvv_mathfun.h"
+#include "rvv_mathfun_fp16s.h"
 #endif // __riscv_vector
 
 #include <math.h>
@@ -42,7 +43,10 @@ int Sigmoid_riscv::forward_inplace(Mat& bottom_top_blob, const Option& opt) cons
 #if __riscv_vector
     if (opt.use_fp16_storage && elembits == 16)
     {
-        return forward_inplace_fp16s(bottom_top_blob, opt);
+        if (opt.use_fp16_arithmetic)
+            return forward_inplace_fp16sa(bottom_top_blob, opt);
+        else
+            return forward_inplace_fp16s(bottom_top_blob, opt);
     }
 #endif
 
@@ -105,6 +109,36 @@ int Sigmoid_riscv::forward_inplace_fp16s(Mat& bottom_top_blob, const Option& opt
             vfloat32m8_t _p = vfwcvt_f_f_v_f32m8(vle16_v_f16m4(ptr, vl), vl);
             _p = sigmoid_ps(_p, vl);
             vse16_v_f16m4(ptr, vfncvt_f_f_w_f16m4(_p, vl), vl);
+
+            ptr += vl;
+            n -= vl;
+        }
+    }
+
+    return 0;
+}
+
+int Sigmoid_riscv::forward_inplace_fp16sa(Mat& bottom_top_blob, const Option& opt) const
+{
+    int w = bottom_top_blob.w;
+    int h = bottom_top_blob.h;
+    int channels = bottom_top_blob.c;
+    int size = w * h;
+    int elempack = bottom_top_blob.elempack;
+
+    #pragma omp parallel for num_threads(opt.num_threads)
+    for (int q = 0; q < channels; q++)
+    {
+        __fp16* ptr = bottom_top_blob.channel(q);
+
+        int n = size * elempack;
+        while (n > 0)
+        {
+            word_type vl = vsetvl_e16m8(n);
+
+            vfloat16m8_t _p = vle16_v_f16m8(ptr, vl);
+            _p = sigmoid_ps(_p, vl);
+            vse16_v_f16m8(ptr, _p, vl);
 
             ptr += vl;
             n -= vl;
