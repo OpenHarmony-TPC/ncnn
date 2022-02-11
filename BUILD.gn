@@ -236,8 +236,9 @@ action("gen_layer_header") {
 
 ohos_shared_library("ohosncnn") {
   deps = [ ":ncnn_dynamic" ]
-  part_name = "inputmethod_native"
-  subsystem_name = "miscservices"
+  #下面两项，请根据实际进行修改并曲线注释
+  #part_name = "inputmethod_native"
+  #subsystem_name = "miscservices"
 }
 
 
@@ -253,6 +254,8 @@ ohos_executable("ncnn_benchmark") {
   deps = [":ohosncnn"] 
 
   configs = [ ":ncnn_config" ]
-  part_name = "inputmethod_native"
-  subsystem_name = "miscservices"
+  #下面两项，请根据实际进行修改并曲线注释
+  #part_name = "inputmethod_native"
+  #subsystem_name = "miscservices"
+  
 }
