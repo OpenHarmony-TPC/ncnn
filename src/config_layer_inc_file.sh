@@ -1,3 +1,4 @@
+#!/bin/bash
 # Copyright (c) 2022 Shenzhen Kaihong Digital Industry Development Co., Ltd. 
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -11,7 +12,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-#!/bin/bash
 
 cur_path=$(cd $(dirname $0); pwd)
 
@@ -22,10 +22,6 @@ layer_list=(AbsVal ArgMax BatchNorm Bias BNLL Concat Convolution Crop Deconvolut
            Normalize Permute PriorBox DetectionOutput Interp DeconvolutionDepthWise ShuffleChannel InstanceNorm Clip Reorg YoloDetectionOutput Quantize Dequantize Yolov3DetectionOutput \
            PSROIPooling ROIAlign Packing Requantize Cast HardSigmoid SELU HardSwish Noop PixelShuffle DeepCopy Mish StatisticsPooling Swish Gemm GroupNorm LayerNorm Softplus GRU \
            MultiHeadAttention GELU Convolution1D Pooling1D ConvolutionDepthWise1D Convolution3D ConvolutionDepthWise3D Pooling3D)
-
-#arch_layer_list=(AbsVal BatchNorm Bias Concat Convolution Crop Deconvolution Eltwise Flatten InnerProduct Pooling PReLU ReLU Reshape Scale Sigmoid Slice Softmax TanH \
-#                RNN LSTM BinaryOp UnaryOp ConvolutionDepthWise Padding Interp DeconvolutionDepthWise ShuffleChannel InstanceNorm Clip Quantize Dequantize \
-#                Packing Requantize Cast HardSigmoid SELU HardSwish PixelShuffle Mish Swish GRU Convolution1D)
 
 head_files=(layer_declaration.h layer_registry.h layer_type_enum.h layer_shader_registry.h layer_shader_spv_data.h layer_shader_type_enum.h)
 
